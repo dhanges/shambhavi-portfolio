@@ -1,246 +1,621 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
 <head>
-  <title>Shambhavi's Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shambhavi</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  
+  :root, [data-theme="light"] {
+    --bg: #fcfcfc;
+    --ink: #0b0f0e;
+    --muted: #5c6b68;
+    --accent: #0e8074;
+    --accent-strong: #0a5d54;
+    --line: #e2e9e8;
+    --card: #f2f6f5;
+  }
+  [data-theme="dark"] {
+    --bg: #060909;
+    --ink: #ddf3ef;
+    --muted: #7fa39d;
+    --accent: #2fe0c9;
+    --accent-strong: #7ceede;
+    --line: #17211f;
+    --card: #0c1412;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Archivo', system-ui, sans-serif;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .accent { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .hairline { border-color: var(--line); }
+
+  a { transition: color .15s ease; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+
+  #hero-text .dud { color: var(--accent); opacity: .85; }
+  #hero-attrib { transition: opacity .4s ease; }
+
+  /* ---------- typewriter ---------- */
+  .tw {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: var(--ink);
+  }
+  .typing::after {
+    content: '_';
+    color: var(--accent);
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  
+  .tl-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .tl-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .tl-dot {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
+  }
+
+  
+  .rail {
+    scroll-snap-type: x proximity;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail.dragging { cursor: grabbing; scroll-snap-type: none; }
+  .tile { scroll-snap-align: start; }
+  .tile .tile-sub {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  @media (hover: hover) {
+    .tile:hover .tile-sub { opacity: 1; transform: translateY(0); }
+  }
+  @media (hover: none) {
+    .tile .tile-sub { opacity: 1; transform: none; font-size: .8rem; }
+  }
+
+  
+  .xrow .xbody {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .3s cubic-bezier(.22,1,.36,1);
+  }
+  .xrow .xbody > div { overflow: hidden; }
+  .xrow.open .xbody { grid-template-rows: 1fr; }
+  .xrow .xmark { transition: transform .3s ease; color: var(--accent); }
+  .xrow.open .xmark { transform: rotate(45deg); }
+
+  /* ---------- terminal ---------- */
+  #terminal {
+    background: rgba(3,6,6,.92);
+    backdrop-filter: blur(6px);
+    transition: opacity .25s ease;
+  }
+  #terminal.term-hidden { opacity: 0; pointer-events: none; }
+  #term-window { color: #2fe0c9; }
+  #term-input { caret-color: #2fe0c9; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .tile .tile-sub, .xrow .xbody, .xrow .xmark, .tl-card, #hero-attrib { transition: none !important; }
+    .typing::after { animation: none; }
+  }
+</style>
 </head>
+<body class="antialiased">
 
-<body style="margin:0; font-family:Helvetica, sans-serif; background:#f7fafc;">
+<!--  NAV -->
+<nav class="fixed top-0 left-0 right-0 z-40" style="background: #0e8074;">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between text-white">
+    <a href="#top" class="mono text-sm font-semibold tracking-tight text-white hover:text-white/80">shambhavi<span style="color:#9ff0e4;">.</span></a>
+    <div class="flex items-center gap-5 md:gap-7 text-sm">
+      <a href="#intro" class="hidden md:inline text-white/80 hover:text-white">Intro</a>
+      <a href="#experience" class="hidden md:inline text-white/80 hover:text-white">Experience</a>
+      <a href="#projects" class="hidden md:inline text-white/80 hover:text-white">Projects</a>
+      <a href="#skills" class="hidden md:inline text-white/80 hover:text-white">Skills</a>
+      <a href="socials.html" class="text-white/80 hover:text-white">Socials</a>
+     
+      <button id="theme-toggle" aria-label="Toggle dark mode"
+              class="mono text-xs border border-white/40 rounded-full px-3 py-1 text-white/90 hover:border-white">
+        <span data-when="light">dark</span><span data-when="dark" class="hidden">light</span>
+      </button>
+    
+      <button id="term-open" aria-label="Open terminal"
+              class="mono text-sm font-semibold text-white hover:opacity-70 transition-opacity">&lt;/&gt;</button>
+    </div>
+  </div>
+</nav>
 
-<!-- A fixed navigation bar -->
-<div style="
-  width:100%;
-  background:#0f4c5c;
-  padding:18px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 2px 10px rgba(0,0,0,0.15);
-  position:fixed;
-  top:0;
-  left:0;
-  z-index: 10;
-">
+<main id="top">
+  <!-- Hero Section -->
+<section id="hero" class="min-h-screen flex flex-col justify-center px-5 md:px-8">
+  <div class="max-w-6xl mx-auto w-full">
+    <p class="mono text-xs accent mb-6 tracking-widest uppercase">// portfolio</p>
 
-  <!--Title/Heading1-->
-  <div style="color:white; font-size:28px; font-weight:700; letter-spacing:1px; margin-left:40px;">
-    Shambhavi Dhange
+    <div id="hero-stage" class="select-none cursor-default">
+      <h1 id="hero-text"
+          class="mono font-semibold leading-tight text-3xl sm:text-5xl lg:text-6xl min-h-[2.4em]"
+          aria-label="Think deeply. Design boldly. Build differently."></h1>
+      <p id="hero-attrib" class="mono text-sm muted mt-5 opacity-0">Richard Feynman</p>
+    </div>
+
+    <p class="mono text-xs muted mt-10" id="hero-hint">hover to decrypt</p>
+  </div>
+</section>
+
+<!-- Personal Intro Section -->
+<section id="intro" class="px-5 md:px-8 py-28 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <p class="mono text-xs accent tracking-widest uppercase mb-14">// intro</p>
+
+    
+    <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+      <div class="rounded-3xl border hairline overflow-hidden aspect-[4/5] max-w-md"
+           style="background: var(--card);">
+        <img src="profile.png" alt="Shambhavi Dhange" class="w-full h-full object-cover">
+      </div>
+      <div class="space-y-8">
+        <p class="tw text-base md:text-lg leading-relaxed"
+           data-text="Hi! I'm Shambhavi Dhange, a B.Tech Mathematics and Computing student at NIT Warangal. Growing up I've had multiple hobbies, with a background as a writer, artist, and an athlete. So you may ask, why mathematics?"></p>
+        <p class="tw text-base md:text-lg leading-relaxed"
+           data-text="Mathematics and science have always been valued in my family, and often stressed upon. But claiming it had always been a clear decision would be a lie. I am a passionate learner, and often felt trapped in a time where marks, wealth, and networks overshadow pure intellectual curiosity. That led me down many paths before I fell under the spell of computer science in higher secondary."></p>
+        <p class="tw text-base md:text-lg leading-relaxed"
+           data-text="I grew fascinated by this machine, its history, its impact on different spheres of life, and the promise it continues to hold. My interest has only grown exponentially through my B.Tech years."></p>
+      </div>
+    </div>
+
+    
+    <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-center mt-24">
+      <div class="space-y-8 order-last md:order-first">
+        <p class="tw text-base md:text-lg leading-relaxed"
+           data-text="In my first year, I came across a quote by Feynman in a professor's lecture: 'What I cannot create, I do not understand.' In my two years in college, it has become something I think back to before working on any project."></p>
+        <p class="tw text-base md:text-lg leading-relaxed"
+           data-text="Outside academics, I love to write, read about emerging technologies, and honestly inhale books. Sketching, painting and writing are the most calming ways I know to spend time. I've captained the institute's women's Table Tennis team, am a core player in the institute's basketball team, and a part of the Literary and Debating Club and Innovation Garage, our campus startup incubator."></p>
+      </div>
+      <div class="rounded-3xl border hairline overflow-hidden aspect-[4/5] max-w-md md:justify-self-end flex items-center justify-center"
+           style="background: var(--card);">
+        <div class="text-center px-6">
+          <img src="image2.jpeg" alt="image2" class="w-full h-full object-cover">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience & Education Section -->
+<section id="experience" class="px-5 md:px-8 py-28 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <p class="mono text-xs accent tracking-widest uppercase mb-3">// experience &amp; education</p>
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-14">Where I've been</h2>
+    <div id="timeline" class="relative">
+      
+      <div class="absolute top-0 bottom-0 w-px left-[7px] md:left-1/2 md:-translate-x-1/2"
+           style="background: var(--line);"></div>
+      <div id="tl-entries" class="space-y-10 md:space-y-14"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-28 border-t hairline">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 flex items-end justify-between mb-8">
+    <div>
+      <p class="mono text-xs accent tracking-widest uppercase mb-3">// projects</p>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Things I've shipped</h2>
+    </div>
+    <p class="mono text-xs muted hidden md:block">drag or scroll &rarr;</p>
   </div>
 
-  <!-- Tabs for my navbar -->
-  <div style="margin-right:40px;">
-    <a href="index.html" 
-       style="color:#ffe5d9; text-decoration:none; margin-right:25px; font-size:16px; padding:8px 14px; border-radius:6px; transition:0.3s;">
-       Home
-    </a>
+  <div id="project-rail" class="rail flex gap-5 overflow-x-auto px-5 md:px-8 pb-4"></div>
+</section>
 
-    <a href="socials.html" 
-       style="color:#ffe5d9; text-decoration:none; margin-right:25px; font-size:16px; padding:8px 14px; border-radius:6px; transition:0.3s;">
-       Socials
-    </a>
+<!-- Skills Section -->
+<section id="skills" class="px-5 md:px-8 py-28 border-t hairline">
+  <div class="max-w-6xl mx-auto">
+    <p class="mono text-xs accent tracking-widest uppercase mb-3">// skills</p>
+    <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-10">Stack</h2>
+    <div id="skills-list" class="border-t hairline"></div>
+  </div>
+</section>
 
-    <a href="projects.html" 
-       style="color:#ffe5d9; text-decoration:none; font-size:16px; padding:8px 14px; border-radius:6px; transition:0.3s;">
-       Current & Future Projects
-    </a>
+<footer class="px-5 md:px-8 py-12 border-t hairline">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+    <p class="mono text-xs muted">shambhavi<span class="accent">.</span> &copy; 2026</p>
+    <p class="mono text-xs muted">psst: try the <button id="term-open-2" class="accent font-semibold">&lt;/&gt;</button> up top</p>
+  </div>
+</footer>
+
+</main>
+
+<!-- Terminal Overlay -->
+<div id="terminal" class="term-hidden fixed inset-0 z-50 flex items-center justify-center p-4 md:p-10">
+  <div id="term-window" class="mono w-full max-w-2xl rounded-2xl border border-[#123832] shadow-2xl overflow-hidden"
+       style="background:#040807;">
+    <div class="flex items-center justify-between px-4 py-2 border-b border-[#123832]">
+      <span class="text-xs opacity-70">shambhavi@portfolio: ~</span>
+      <button id="term-close" aria-label="Close terminal" class="text-xs opacity-70 hover:opacity-100">[x]</button>
+    </div>
+    <div id="term-log" class="px-4 py-3 text-sm h-72 overflow-y-auto leading-relaxed"></div>
+    <div class="flex items-center gap-2 px-4 py-3 border-t border-[#123832] text-sm">
+      <span class="opacity-80">&gt;</span>
+      <input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input"
+             class="flex-1 bg-transparent outline-none placeholder:opacity-40"
+             placeholder="type 'help' to list commands">
+    </div>
   </div>
 </div>
-<!-- ABOUT SECTION -->
-<div style="width:70%; margin:auto; text-align:center; margin-top:100px;">
 
-  <!-- Centered Profile Picture -->
-  <img src="ShambhaviProfile.jpg"
-       alt="Shambhavi Profile Pic"
-       style="width:260px; height:260px; object-fit:cover; border:2px solid #0f4c5c; border-radius:12px; display:block; margin:auto;">
+<script>
+/*  shared helpers*/
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = window.matchMedia('(hover: hover)').matches;
 
-  <!-- Intro to Me -->
-  <p style="margin-top:30px; font-size:18px; color:#2b2b2b; text-align:justify; line-height:1.7;">
-    Hi! I'm Shambhavi Dhange, a B.Tech Mathematics and Computing student at NIT Warangal. 
-    Growing up I've had multiple hobbies, with a background as a writer, artist, and an athlete. So you may ask, why mathematics?
-    <br> Mathematics and science have always been valued in my family, and often stressed upon. But claiming that it had been a clear decision and I had always known I wanted to pursue them further would be a lie. I am a passionate learner and often would feel trapped in a time where marks, wealth, and networks overshadow pure intellectual curiosity. This led me down many paths, filled with explorations shaping my understanding of our universe. It was in my higher secondary when I fell under the spell of computer science. I grew fascinated by this machine, its history, its impact on different spheres of life, and the promise that it continues to hold as more scientists work on developing models, and leveraging artificial intelligence in building inspiring projects. My interest in this field has grown exponentially in my B.Tech years. In my first year, I came across a quote by Feynman in a professor's lecture- ‘What I cannot create, I do not understand’, suggesting that if you can truly understand how something works, you can create it. In my two years in college, this quote has become something I often think back to before working on any projects. <br>
+/*theme*/
+const root = document.documentElement;
+function setTheme(mode) {
+  root.dataset.theme = mode;
+  document.querySelectorAll('#theme-toggle [data-when]').forEach(el => {
+    el.classList.toggle('hidden', el.dataset.when !== mode);
+  });
+}
+document.getElementById('theme-toggle').addEventListener('click', () =>
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
- <!-- Education section -->
-<div class="edu-card" style="width:100%; margin-top:70px;"> <!--keeping this section end to end-->
+const MOTTO = 'Think deeply. Design boldly. Build differently.';
+const QUOTE = '"What I cannot create, I do not understand."';
+
+const heroText   = document.getElementById('hero-text');
+const heroStage  = document.getElementById('hero-stage');
+const heroAttrib = document.getElementById('hero-attrib');
+const heroHint   = document.getElementById('hero-hint');
+
+class Decryptor {
+  constructor(el) {
+    this.el = el;
+    this.glyphs = '!<>-_\\/[]{}=+*^?#$%&';
+    this.queue = [];
+    this.frame = 0;
+    this.raf = null;
+    this.update = this.update.bind(this);
+  }
+  setText(newText) {
+    const oldText = this.el.textContent;
+    const length = Math.max(oldText.length, newText.length);
+    this.queue = [];
+    for (let i = 0; i < length; i++) {
+      const from = oldText[i] || '';
+      const to = newText[i] || '';
+      const start = Math.floor(Math.random() * 24);          
+      const end = start + 12 + Math.floor(Math.random() * 24); // when it resolves
+      this.queue.push({ from, to, start, end, char: '' });
+    }
+    cancelAnimationFrame(this.raf);
+    this.frame = 0;
+    return new Promise(res => { this.resolve = res; this.update(); });
+  }
+  update() {
+    let output = '';
+    let done = 0;
+    for (const q of this.queue) {
+      if (this.frame >= q.end) {
+        done++;
+        output += q.to;
+      } else if (this.frame >= q.start) {
+        if (!q.char || Math.random() < 0.28) {
+          q.char = this.glyphs[Math.floor(Math.random() * this.glyphs.length)];
+        }
+        output += `<span class="dud">${q.char}</span>`;
+      } else {
+        output += q.from;
+      }
+    }
+    this.el.innerHTML = output;
+    if (done === this.queue.length) { this.resolve(); }
+    else { this.frame++; this.raf = requestAnimationFrame(this.update); }
+  }
+}
+
+const decryptor = new Decryptor(heroText);
+heroText.textContent = MOTTO;              // stable at first, no animation on load
+let heroState = 'motto';                   // desired state
+let heroBusy = false;
+
+async function heroGoto(state) {
+  if (heroState === state) return;
+  heroState = state;
+  if (heroBusy) return;                    
+  heroBusy = true;
   
-  <h2 
-     style="
-    text-align:right;
-    color:#0f4c5c;
-    font-family:Arial, Helvetica, sans-serif;
-    margin:10px 25px 10px 0;
-    display:inline-block;
-    "
-    >
-    Education
-  </h2>
-
-  <div class="edu-card" 
-    style="
-      width:100%;
-      background:white;
-      border-top:2px solid #0f4c5c;
-      border-bottom:2px solid #0f4c5c;
-      padding:25px 40px;
-      box-sizing:border-box;
-      box-shadow:0 4px 10px rgba(0,0,0,0.15);
-
-     
-
-    "
-  >
-    <h3 style="margin:0; color:#0f4c5c; font-family:Arial, Helvetica, sans-serif;">
-      B.Tech in Mathematics & Computing
-    </h3>
-
-    <p style="
-      margin-top:10px; 
-      font-size:17px; 
-      color:#2b2b2b; 
-      text-align:justify; 
-      line-height:1.7;
-    ">
-      I am currently pursuing my B.Tech in Mathematics and Computing, where I'm building a strong foundation in programming,
-      analytical reasoning, and problem solving. My academic experience is helping me explore software development,
-      artificial intelligence, and how technology can be used to solve real-world challenges in meaningful ways.
-    </p>
-    <h3 style="margin:0; color:#0f4c5c; font-family:Arial, Helvetica, sans-serif;">
-      High School
-    </h3>
-
-    <p style="
-      margin-top:10px; 
-      font-size:17px; 
-      color:#2b2b2b; 
-      text-align:justify; 
-      line-height:1.7;
-    ">
-I completed my XII (CBSE) at SNBP’s International School with 92.8%. This was the phase where I truly began to understand my interest in technology and my growing love for technology. It pushed me to think beyond academics and explore what genuinely excited me.
-
-Before this, I  studied in Wisdom Word School till standard X (ICSE) where I developed skills such as communication, leadership, and teamwork—skills whose true value I fully realized only later, during college. Serving as the Head Girl (2021–22), I took on the responsibility of fostering a sense of community and shared purpose, even amid the isolation of the pandemic. I was valedictorian and graduated at the top of my class with 98.2% in the ICSE board examination.
-    <style> /*Adding a zoom animation on mouse hover*/
-    .edu-card:hover{
-    transform: scale(1.05);
+  let showing = heroText.dataset.showing || 'motto';
+  while (showing !== heroState) {
+    const target = heroState;
+    heroAttrib.classList.add('opacity-0');
+    if (prefersReduced) {
+      heroText.textContent = target === 'quote' ? QUOTE : MOTTO;
+    } else {
+      await decryptor.setText(target === 'quote' ? QUOTE : MOTTO);
     }
-    .edu-card {
-  transform: scale(1);          /* normal size */
-  transition: transform 0.4s ease;  /* smooth animation */
+    showing = target;
+    heroText.dataset.showing = showing;
+  }
+  heroAttrib.classList.toggle('opacity-0', showing !== 'quote');
+  heroBusy = false;
+}
+
+if (canHover) {
+  heroStage.addEventListener('mouseenter', () => heroGoto('quote'));
+  heroStage.addEventListener('mouseleave', () => heroGoto('motto'));
+} else {
+  heroHint.textContent = 'tap to decrypt';
+  heroStage.addEventListener('click', () =>
+    heroGoto(heroState === 'motto' ? 'quote' : 'motto'));
+}
+
+
+const twEls = document.querySelectorAll('.tw');
+if (prefersReduced) {
+  twEls.forEach(el => el.textContent = el.dataset.text);
+} else {
+  const typeIt = el => new Promise(done => {
+    const text = el.dataset.text;
+    const CPS = 55;               // chars per second: ~1 char per frame at 60Hz
+    let start = null;
+    el.classList.add('typing');
+    const step = ts => {
+      if (start === null) start = ts;
+      const n = Math.min(text.length, Math.floor((ts - start) / 1000 * CPS));
+      el.textContent = text.slice(0, n);
+      if (n < text.length) requestAnimationFrame(step);
+      else { el.classList.remove('typing'); done(); }
+    };
+    requestAnimationFrame(step);
+  });
+  const whenVisible = el => new Promise(res => {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { io.disconnect(); res(); }
+    }, { threshold: 0.2 });
+    io.observe(el);
+  });
+  let chain = Promise.resolve();
+  twEls.forEach(el => {
+    el.textContent = '';
+    chain = chain
+      .then(() => whenVisible(el))
+      .then(() => typeIt(el));
+  });
+}
+
+
+const timeline = [
+  { year: 'Summer 2026', type: 'experience', label: 'IIT Ropar, Research Intern',
+    body: 'Summer research internship in Secure AI. Worked on designing and implementing a system for dropper detection and termination through behavioral analysis of real-world samples.' },
+  { year: '2024 - 2028', type: 'education', label: 'NIT Warangal',
+    body: 'B.Tech in Mathematics and Computing (Major) with a Minor in Management. CGPA 9.11, Rank 3 in department (top 10%). Coursework spanning statistical methods, linear algebra, operating systems, OOP, and algorithm design and analysis.' },
+  { year: '2024', type: 'education', label: "SNBP's International School, Pune",
+    body: 'Class XII, CBSE: 92.8%. This is when I started to observe and understand my pull towards technology.' },
+  { year: '2022', type: 'education', label: 'Wisdom World School, Pune',
+    body: 'Class X, ICSE: 98.2%. Valedictorian, graduated at the top of my class. Served as Head Girl (2021-22), fostering community amid the isolation of the COVID19 pandemic.' }
+];
+
+const tlWrap = document.getElementById('tl-entries');
+timeline.forEach((e, i) => {
+  const left = i % 2 === 0;
+  const row = document.createElement('div');
+  row.className = 'relative grid md:grid-cols-2 md:gap-16';
+  row.innerHTML = `
+    <span class="tl-dot absolute w-[15px] h-[15px] rounded-full top-6 left-0 md:left-1/2 md:-translate-x-1/2"></span>
+    <div class="${left ? 'md:col-start-1 md:text-right' : 'md:col-start-2'} pl-8 md:pl-0 ${left ? 'md:pr-0' : ''}">
+      <div class="tl-card rounded-2xl p-6 md:p-7 text-left">
+        <div class="flex items-baseline justify-between gap-4 mb-2">
+          <span class="mono text-xs accent">// ${e.type}</span>
+          <span class="mono text-xs muted">${e.year}</span>
+        </div>
+        <h3 class="text-xl md:text-2xl font-bold tracking-tight">${e.label}</h3>
+        <p class="text-base leading-relaxed muted mt-3">${e.body}</p>
+      </div>
+    </div>`;
+  tlWrap.appendChild(row);
+});
+
+/* projects rail*/
+const projects = [
+  { title: 'Proactive Agent',
+    line: 'A fully autonomous multi-agent pipeline that finds bugs, dead code, and O(n²) bottlenecks in any Python repo and commits verified fixes, without a single user prompt.',
+    bg: '#043c37', fg: '#d9f5f0' },
+  { title: 'RoadSoS: A Real-Time Road Safety System',
+    line: 'A 3-agent, 3 MCP server system for assessing severity of road accidents, dispatching services and providing first aid guidance to bystanders. Includes OTP verification, JWT authentication, and an offline fallback form.',
+    bg: '#bfe8e1', fg: '#0b2f2a' },
+  { title: 'Calibrate',
+    line: 'A 6-agent LangGraph system that researches target roles in real time, runs severity-tiered gap analysis on your resume, and adapts interview prep to your weak spots.',
+    bg: '#0e8074', fg: '#f2fbf9' },
+  { title: 'Athena',
+    line: 'An agentic research strategist that turns scattered papers and repos into surfaced research gaps, unexplored questions, and novel project directions.',
+    bg: '#0b0f0e', fg: '#d9f5f0' },
+  { title: 'Network Attack Detection via RL',
+    line: 'A PPO-based RL model learning to differentiate between LDoS attacks and normal traffic, generated training sets with Mininet and RYU, captuured using Wireshark.',
+    bg: '#bfe8e1', fg: '#0b2f2a' },
+  { comingSoon: true }
+];
+
+const rail = document.getElementById('project-rail');
+projects.forEach(p => {
+  const t = document.createElement('a');
+  t.href = '#';
+  t.addEventListener('click', e => e.preventDefault());
+  if (p.comingSoon) {
+    t.className = 'tile shrink-0 w-[78vw] sm:w-[420px] md:w-[460px] aspect-[4/3] rounded-3xl border-2 border-dashed hairline flex flex-col justify-between p-7';
+    t.innerHTML = `
+      <span class="mono text-xs muted">// in progress</span>
+      <div>
+        <h3 class="text-2xl font-bold muted">Coming soon</h3>
+        <p class="mono text-xs muted mt-2">more work being built right now</p>
+      </div>`;
+  } else {
+    t.className = 'tile shrink-0 w-[78vw] sm:w-[420px] md:w-[460px] aspect-[4/3] rounded-3xl flex flex-col justify-between p-7';
+    t.style.background = p.bg;
+    t.style.color = p.fg;
+    t.innerHTML = `
+      <span class="mono text-xs opacity-70">// project</span>
+      <div>
+        <h3 class="text-3xl font-bold tracking-tight">${p.title}</h3>
+        <p class="tile-sub mono text-sm mt-3 opacity-90">${p.line}</p>
+      </div>`;
+  }
+  rail.appendChild(t);
+});
+
+let dragging = false, startX = 0, startScroll = 0, moved = false;
+rail.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse') return;
+  dragging = true; moved = false;
+  startX = e.clientX; startScroll = rail.scrollLeft;
+  rail.classList.add('dragging');
+});
+window.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 4) moved = true;
+  rail.scrollLeft = startScroll - dx;
+});
+window.addEventListener('pointerup', () => {
+  dragging = false;
+  rail.classList.remove('dragging');
+});
+rail.addEventListener('click', e => { if (moved) e.preventDefault(); }, true);
+
+function buildRows(containerId, rows) {
+  const wrap = document.getElementById(containerId);
+  rows.forEach(r => {
+    const row = document.createElement('div');
+    row.className = 'xrow border-b hairline';
+    row.innerHTML = `
+      <button class="w-full flex items-center justify-between py-5 text-left" aria-expanded="false">
+        <span class="flex items-baseline gap-4">
+          <span class="text-lg md:text-xl font-semibold">${r.label}</span>
+          <span class="mono text-xs muted hidden sm:inline">${r.tag}</span>
+        </span>
+        <span class="xmark mono text-xl leading-none">+</span>
+      </button>
+      <div class="xbody"><div>
+        <div class="pb-6 pl-0.5">
+          <p class="text-base leading-relaxed muted">${r.body}</p>
+        </div>
+      </div></div>`;
+    const btn = row.querySelector('button');
+    const setOpen = open => {
+      row.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    };
+    if (canHover) {
+      row.addEventListener('mouseenter', () => setOpen(true));
+      row.addEventListener('mouseleave', () => setOpen(false));
+      btn.addEventListener('click', () => setOpen(!row.classList.contains('open')));
+    } else {
+      btn.addEventListener('click', () => {
+        const willOpen = !row.classList.contains('open');
+        wrap.querySelectorAll('.xrow.open').forEach(o => {
+          o.classList.remove('open');
+          o.querySelector('button').setAttribute('aria-expanded', 'false');
+        });
+        setOpen(willOpen);
+      });
     }
+    wrap.appendChild(row);
+  });
+}
 
-  </style>
+buildRows('skills-list', [
+  { label: 'Languages',          tag: '// core',       body: 'Python, C++, Java, HTML/CSS, JavaScript.' },
+  { label: 'AI / ML',            tag: '// building',   body: 'TensorFlow, LangGraph, CrewAI, OpenAI SDK, Hugging Face, PPO/RL.' },
+  { label: 'Developer Tools',    tag: '// daily',      body: 'GitHub, VS Code, Cursor, Streamlit.' },
+  { label: 'Databases',          tag: '// storing',    body: 'PostgreSQL, Neo4j.' },
+  { label: 'Networking & OS',    tag: '// systems',    body: 'WireShark, Mininet, RYU Controller. Linux, Windows.' },
+  { label: 'Research Interests', tag: '// exploring',  body: 'Multi-Agent Systems, Agentic AI, LLM Reasoning, Reinforcement Learning.' }
+]);
 
-  </div>
-  </div>
-   <!-- Hobbies section -->
-<div class="hobbies-card" style="width:100%; margin-top:70px;"> <!--keeping this section end to end-->
-  
-  <h2 
-     style="
-    text-align:right;
-    color:#0f4c5c;
-    font-family:Arial, Helvetica, sans-serif;
-    margin:10px 25px 10px 0;
-    display:inline-block;
-    "
-    >
-    Interests and Hobbies
-  </h2>
+/* terminal easter egg
+*/
+const term      = document.getElementById('terminal');
+const termLog   = document.getElementById('term-log');
+const termInput = document.getElementById('term-input');
 
-  <div class="hobbies-card" 
-    style="
-      width:100%;
-      background:white;
-      border-top:2px solid #0f4c5c;
-      border-bottom:2px solid #0f4c5c;
-      padding:25px 40px;
-      box-sizing:border-box;
-      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+const COMMANDS = {
+  'whoami': 'shambhavi dhange :: b.tech mathematics and computing @ nit warangal',
+  'cat aboutme.txt': 'Writer, artist, athlete and engineer. I enjoy learning, exploring and researching, designing solutions, with a growing interest in building multi-agent\nsystems.',
+  'ls skills': 'python/  cpp/  java/  langgraph/  tensorflow/  crewai/\npostgresql/  neo4j/  wireshark/  mininet/  streamlit/',
+  'ps': 'PID  PROJECT\n001  c2c-information-asymmetry   [manuscript in prep]\n002  network-attack-rl           [training]\n003  this-portfolio              [running]',
+  'help': 'available: whoami · cat aboutme.txt · ls skills · ps · cd home'
+};
 
-     
+function termPrint(text, isCmd = false) {
+  const div = document.createElement('div');
+  div.className = isCmd ? 'opacity-80' : 'mb-3 whitespace-pre-wrap';
+  div.textContent = isCmd ? `> ${text}` : text;
+  termLog.appendChild(div);
+  termLog.scrollTop = termLog.scrollHeight;
+}
 
-    "
-  >
+function openTerminal() {
+  term.classList.remove('term-hidden');
+  setTheme('dark');         
+  termInput.focus();
+  if (!termLog.children.length) {
+    termPrint('welcome. this is a fixed shell, not a real one.');
+    termPrint("type 'help' to see what it knows.");
+  }
+}
+function closeTerminal() {
+  term.classList.add('term-hidden');
+}
 
-    <p style="
-      margin-top:10px; 
-      font-size:17px; 
-      color:#2b2b2b; 
-      text-align:justify; 
-      line-height:1.7;
-    ">
-     Outside academics, I enjoy exploring AI applications and solving algorithm challenges.
-     I grew up in a home where trying new things was always encouraged, and I've found that its left me with a list of hobbies all very dear to me.
-    I love to write, read about emerging technologies, and honestly inhale books. I am also very fond of sketching and painting, I find it to be the most calming way to spend one's time. As much as I enjoy my indoor hobbies, I love being outdoors and playing different sports. I've captained the insitiute's womens Table Tennis team for the AIINIT Tournament and am a core player in the Basketball team as well.
-    I am currently a member of the Literary and Debating Club and a part of the Startup Facilities Team at the campus startup incubator, Innovation Garage.
-    </p>
-    <style> /*Heading with a zoom animation on mouse hover*/
-    .hobbies-card:hover{
-    transform: scale(1.05);
-    }
-    .hobbies-card {
-  transform: scale(1);          /* normal size */
-  transition: transform 0.4s ease;  /* smooth animation */
-    }
-  </style>
+document.getElementById('term-open').addEventListener('click', openTerminal);
+document.getElementById('term-open-2').addEventListener('click', openTerminal);
+document.getElementById('term-close').addEventListener('click', closeTerminal);
+term.addEventListener('click', e => { if (e.target === term) closeTerminal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !term.classList.contains('term-hidden')) closeTerminal();
+});
 
-  </div>
-  </div>
-  <!-- Skills section -->
-<div class="skills-card" style="width:100%; margin-top:70px;"> <!--keeping this section end to end-->
-  
-  <h2 
-     style="
-    text-align:right;
-    color:#0f4c5c;
-    font-family:Arial, Helvetica, sans-serif;
-    margin:10px 25px 10px 0;
-    display:inline-block;
-    "
-    >
-    Skills and Certifications
-  </h2>
+termInput.addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  const cmd = termInput.value.trim();
+  termInput.value = '';
+  if (!cmd) return;
+  termPrint(cmd, true);
 
-  <div class="skills-card" 
-    style="
-      width:100%;
-      background:white;
-      border-top:2px solid #0f4c5c;
-      border-bottom:2px solid #0f4c5c;
-      padding:25px 40px;
-      box-sizing:border-box;
-      box-shadow:0 4px 10px rgba(0,0,0,0.15);
-
-     
-
-    "
-  >
-
-    <p style="
-      margin-top:10px; 
-      font-size:17px; 
-      color:#2b2b2b; 
-      text-align:justify; 
-      line-height:1.7;
-    ">
-      <b>Programming Languages:</b> Python, Java, C++ <br>
-      <b>Web Development:</b> HTML, CSS, JavaScript <br>
-      <b>Tools & Platforms:</b> Git, GitHub, Cursor, VS Code <br>
-      <b> Courses taken:</b> Machine Learning Specialization, Agentic AI <br>
-      <b>Other Skills:</b> Problem Solving, Algorithm Design
-    </p>
-    <style> /*Heading with a zoom animation on mouse hover*/
-    .skills-card:hover{
-    transform: scale(1.05);
-    }
-    .skills-card {
-    transform: scale(1);          /* normal size */
-    transition: transform 0.4s ease;  /* smooth animation */
-    }
-  </style>
-
-  </div>
- 
-
-
-
-</div>
+  if (cmd === 'cd home') {
+    termPrint('going home. lights back on.');
+    setTimeout(() => {
+      closeTerminal();
+      setTheme('light');      
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    }, 350);
+    return;
+  }
+  if (COMMANDS[cmd]) termPrint(COMMANDS[cmd]);
+  else termPrint(`sh: command not found: ${cmd}\ntry 'help'`);
+});
+</script>
 </body>
 </html>
