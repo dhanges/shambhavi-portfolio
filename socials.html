@@ -1,132 +1,193 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-theme="light">
 <head>
-  <title>Shambhavi's socials</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shambhavi — Socials</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root, [data-theme="light"] {
+    --bg: #fcfcfc;
+    --ink: #0b0f0e;
+    --muted: #5c6b68;
+    --accent: #0e8074;
+    --accent-strong: #0a5d54;
+    --line: #e2e9e8;
+    --card: #f2f6f5;
+  }
+  [data-theme="dark"] {
+    --bg: #060909;
+    --ink: #ddf3ef;
+    --muted: #7fa39d;
+    --accent: #2fe0c9;
+    --accent-strong: #7ceede;
+    --line: #17211f;
+    --card: #0c1412;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Archivo', system-ui, sans-serif;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+  .tw   { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .accent { color: var(--accent); }
+  .muted  { color: var(--muted); }
+  .hairline { border-color: var(--line); }
+
+  a { transition: color .15s ease; }
+  a:hover { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  /* ---------- link cards ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    transition: transform .25s ease, border-color .25s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+  .card svg { color: var(--accent); }
+  .card .arrow { transition: transform .25s ease; color: var(--accent); }
+  .card:hover .arrow { transform: translateX(4px); }
+
+  /* ---------- chat panel ---------- */
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .panel iframe { background: var(--bg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .card, .card .arrow { transition: none !important; }
+  }
+</style>
 </head>
+<body class="antialiased">
 
-<body style="margin:0; font-family:Helvetica, sans-serif; background:#f7fafc;">
+<!--  NAV-->
+<nav class="fixed top-0 left-0 right-0 z-40" style="background: #0e8074;">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 h-14 flex items-center justify-between text-white">
+    <a href="index.html" class="mono text-sm font-semibold tracking-tight text-white hover:text-white/80">shambhavi<span style="color:#9ff0e4;">.</span></a>
+    <div class="flex items-center gap-5 md:gap-7 text-sm">
+      <a href="index.html#intro" class="hidden md:inline text-white/80 hover:text-white">Intro</a>
+      <a href="index.html#experience" class="hidden md:inline text-white/80 hover:text-white">Experience</a>
+      <a href="index.html#projects" class="hidden md:inline text-white/80 hover:text-white">Projects</a>
+      <a href="index.html#skills" class="hidden md:inline text-white/80 hover:text-white">Skills</a>
+      <a href="socials.html" class="text-white font-medium" aria-current="page">Socials</a>
 
-<div style="
-  width:100%;
-  background:#0f4c5c;
-  padding:18px 0;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  box-shadow:0 2px 10px rgba(0,0,0,0.15);
-  position:fixed;
-  top:0;
-  left:0;
-  z-index:10;
-">
-
-  <div style="color:white; font-size:28px; font-weight:700; letter-spacing:1px; margin-left:40px;">
-    Shambhavi Dhange
+      <button id="theme-toggle" aria-label="Toggle dark mode"
+              class="mono text-xs border border-white/40 rounded-full px-3 py-1 text-white/90 hover:border-white">
+        <span data-when="light">dark</span><span data-when="dark" class="hidden">light</span>
+      </button>
+    </div>
   </div>
+</nav>
 
-  <div style="margin-right:40px;">
-    <a href="index.html" 
-       style="color:#ffe5d9; text-decoration:none; margin-right:25px; font-size:16px; padding:8px 14px; border-radius:6px; transition:0.3s;">
-       Home
-    </a>
+<main class="max-w-6xl mx-auto px-5 md:px-8 pt-28 pb-24">
 
-    <a href="socials.html" 
-       style="color:#ffe5d9; text-decoration:none; margin-right:25px; font-size:16px; padding:8px 14px; border-radius:6px; transition:0.3s;">
-       Socials
-    </a>
+  <header class="mb-12">
+    <p class="mono text-xs tracking-widest uppercase accent mb-3">socials</p>
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Find me here</h1>
+  </header>
 
-    <a href="projects.html" 
-       style="color:#ffe5d9; text-decoration:none; font-size:16px; padding:8px 14px; border-radius:6px; transition:0.3s;">
-       Current & Future Projects
-    </a>
-  </div>
+  <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
 
-</div>
+    <!-- ---- left: links ---- -->
+    <div class="flex flex-col gap-4">
 
-<div style="display: flex; margin-top: 100px; padding: 20px; gap: 40px; justify-content: center; align-items: flex-start; padding-top: 5%;">
+      <a href="https://www.linkedin.com/in/shambhavi-dhange-768049343" target="_blank" rel="noopener"
+         class="card rounded-xl p-6 flex items-center gap-5 no-underline" style="color: var(--ink);">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 shrink-0" aria-hidden="true">
+          <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.85V21h-4V9z"/>
+        </svg>
+        <span class="min-w-0">
+          <span class="block font-semibold">LinkedIn</span>
+          <span class="mono text-xs muted block truncate">/in/shambhavi-dhange</span>
+        </span>
+        <span class="arrow mono ml-auto shrink-0" aria-hidden="true">&rarr;</span>
+      </a>
 
-  <div style="width: 45%; display:flex; flex-direction:column; gap:20px; align-items: center;">
-    
-    <a href="https://www.linkedin.com/in/shambhavi-dhange-768049343" target="_blank" style="text-decoration:none; width:100%; max-width:500px;">
-      <div class="linkedin" style="
-        width:100%;
-        background:#0f4c5c;
-        color:white;
-        display:flex;
-        align-items:center;
-        gap:20px;
-        padding:30px;
-        font-size:1.5rem;
-        font-family:Arial, Helvetica, sans-serif;
-        border-radius:12px;
-        box-shadow:0 4px 10px rgba(0,0,0,0.15);
-        box-sizing: border-box;
-      " >
-        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAXVBMVEUueLb////m7vUAZq0Sb7KyyuENbLHi6/Q2fLj3+fwbcbM9f7mTstOFqc6ivtskdLTY4+/u9PnD1ObL2ul3ocurw91nl8Vbj8FunciYt9a6zuNRir9Ag7uJrtEAY6xFJFtFAAACPklEQVR4nO2a6W6rMBBGsdkNybCGhJC+/2NeklsoHrq4klNb7Xf+RMrE4ggP47FJEAAAAAAAAAAAAAAAAMCfhCjIskCRa48NlHRjJWXVn0JvtNRQiVeawhOr6JyLFTkp1z53aNg4CZEWroXuJJXQiBPXRnNCHQTDg7SihktdPMiqlEs17qWKnEu17qfPS6nMx+mjkUvd3Eu9UxJcK82ErHgePSieu2Umcy30QA31xoncP3sP1LVdnHoP1phXKBnitqray+RDPq1QRFlAXrXD4E8xJ5+amT+eloQq0qAPAsuKSElwKvt4HOO+7KYkeoqXupUa5+UqdNC+PzxKPQVDU78tAbksp2c8s2EtNMalVkV64LHNSc6t4MRTZF9KsmusUnqnVc2FjPqd0v12Haw3O+ZSFLCGYsV6Z2EulX3kZH8HZCyl9un0xmA3242lLp84CWn3VplK1bttj4bdzt5U6gsqqx2rJSlxsplVtqRGm2XBlpR0KVWnaSrf+T6/Wpy/70k13bXIimu3O0ASorP4/H1HSg7h/xaKwm5XIY5upPLNKW202+7HbqS6bY/Ct/uicZJTlTaOuk/DPyVV6s3cxAbaPIUwl5r0+SHWNUgXUvmLPjBhx221C6kq1AdGRyZt8bTNWKph60hUeiDF34+omwdSPZdi5dOJ1JFt7yAFKUhBClKQghSkIAUpSEEKUuZSLPCTUklbyw31em3FAvylkOq0uLT6v8dMxyCwUHz1AwAAAAAAAAAAAAAAAPjl/AMzFChApXK/KAAAAABJRU5ErkJggg==" alt="LinkedIn Logo" 
-        style="width:60px; height:60px;border-radius: 14px;">
-        <span style="margin-left: 30px;"><b>LinkedIn</b></span>
-      </div>
-    </a>
+      <a href="https://github.com/dhanges" target="_blank" rel="noopener"
+         class="card rounded-xl p-6 flex items-center gap-5 no-underline" style="color: var(--ink);">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 shrink-0" aria-hidden="true">
+          <path d="M12 .5C5.73.5.9 5.33.9 11.6c0 4.9 3.17 9.06 7.57 10.53.55.1.75-.24.75-.53v-2.07c-3.08.67-3.73-1.32-3.73-1.32-.5-1.29-1.23-1.63-1.23-1.63-1-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.46-.28-5.05-1.23-5.05-5.48 0-1.21.43-2.2 1.14-2.98-.11-.28-.5-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.26-2.6 5.19-5.07 5.47.4.35.76 1.03.76 2.08v3.08c0 .3.2.64.76.53 4.4-1.47 7.56-5.63 7.56-10.53C23.1 5.33 18.27.5 12 .5z"/>
+        </svg>
+        <span class="min-w-0">
+          <span class="block font-semibold">GitHub</span>
+          <span class="mono text-xs muted block truncate">@dhanges</span>
+        </span>
+        <span class="arrow mono ml-auto shrink-0" aria-hidden="true">&rarr;</span>
+      </a>
 
-    <a href="https://github.com/dhanges" target="_blank" style="text-decoration:none; width:100%; max-width:500px;">
-      <div class='github' 
-      style="
-        width:100%;
-        background:#0f4c5c;
-        color:white;
-        display:flex;
-        align-items:center;
-        gap:20px;
-        padding:30px;
-        font-size:1.5rem;
-        font-family:Arial, Helvetica, sans-serif;
-        border-radius:12px;
-        box-shadow:0 4px 10px rgba(0,0,0,0.15);
-        box-sizing: border-box;
-      " >
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsJg6lLjVIredTqSC0uQPXVw8dFESHAmvfEw&s" alt="GitHub Logo" 
-        style="width:60px; height:60px;border-radius: 14px;">
-        <span style="margin-left: 30px;"><b>GitHub</b></span>
-      </div>
-    </a>
+      <a href="mailto:shambhavidhange8484@gmail.com"
+         class="card rounded-xl p-6 flex items-center gap-5 no-underline" style="color: var(--ink);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-8 h-8 shrink-0" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>
+          <path d="M3 6.5l9 6.5 9-6.5"/>
+        </svg>
+        <span class="min-w-0">
+          <span class="block font-semibold">Email</span>
+          <span class="mono text-xs muted block truncate">shambhavidhange8484@gmail.com</span>
+        </span>
+        <span class="arrow mono ml-auto shrink-0" aria-hidden="true">&rarr;</span>
+      </a>
 
-    <div class="contact" 
-    style="
-      width:100%;
-      max-width:500px;
-      background:#0f4c5c;
-      color:white;
-      display:flex;
-      align-items:center;
-      gap:20px;
-      padding:30px;
-      font-size:1.2rem;
-      font-family:Arial, Helvetica, sans-serif;
-      border-radius:12px;
-      box-shadow:0 4px 10px rgba(0,0,0,0.15);
-      box-sizing: border-box;
-    ">
-      <span style="margin-left: 10px;"><b>Email:</b> shambhavidhange8484@gmail.com</span>
     </div>
 
-    <style>
-      .linkedin:hover, .github:hover, .contact:hover { transform: scale(1.05); }
-      .linkedin, .github, .contact { transform: scale(1); transition: transform 0.4s ease; }
-    </style>
-  </div>
+    <!-- ---- right: chat ---- -->
+    <section>
+      <div class="flex items-baseline justify-between mb-3">
+        <h2 class="mono text-sm font-semibold tracking-tight">Chat with me</h2>
+        <span class="mono text-xs muted">bot</span>
+      </div>
+      <div class="panel rounded-xl overflow-hidden">
+        <iframe
+          src="https://shambhavi8484-shambhavi-bot.hf.space"
+          title="Chat with Shambhavi's bot"
+          frameborder="0"
+          class="w-full h-[380px] md:h-[440px] block"
+        ></iframe>
+      </div>
+    </section>
 
-  <div style="width: 40%; text-align: center; color: #0f4c5c; font-weight: bold;">
-    <h2 style="margin-top: 10px;">Chat With Me</h2>
-    <iframe
-      src="https://shambhavi8484-shambhavi-bot.hf.space"
-      frameborder="0"
-      width="100%"
-      height="300"
-      style=" border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);"
-    ></iframe>
   </div>
+</main>
 
-</div>
+<footer class="border-t hairline">
+  <div class="max-w-6xl mx-auto px-5 md:px-8 py-8 mono text-xs muted">
+    Shambhavi Dhange &middot; NIT Warangal
+  </div>
+</footer>
+
+<script>
+  // theme toggle, same behaviour as the home page
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById('theme-toggle');
+
+    function paint() {
+      var t = root.getAttribute('data-theme');
+      btn.querySelectorAll('[data-when]').forEach(function (el) {
+        el.classList.toggle('hidden', el.dataset.when !== t);
+      });
+    }
+
+    btn.addEventListener('click', function () {
+      root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+      paint();
+    });
+
+    paint();
+  })();
+</script>
 
 </body>
 </html>
